@@ -1,0 +1,1888 @@
+/* ==============================================
+   CICLO CARDÍACO — FOLHA DE ESTILOS PRINCIPAL
+   Paleta: rosa claro acinzentado, azul claro
+   acinzentado, cinza meio branco, vermelho marsala
+   ============================================== */
+
+
+/* ==============================================
+   1. VARIÁVEIS CSS (Design Tokens)
+   ============================================== */
+:root {
+  /* --- Paleta principal --- */
+  --rosa-claro:    #e8d5d5;   /* Rosa claro acinzentado */
+  --rosa-medio:    #d4b8b8;   /* Rosa médio para hovers */
+  --rosa-escuro:   #b89898;   /* Rosa escuro para bordas */
+
+  --azul-claro:    #c8d8e8;   /* Azul claro acinzentado */
+  --azul-medio:    #a8bfd4;   /* Azul médio para hovers */
+  --azul-escuro:   #7a9ab5;   /* Azul escuro para detalhes */
+
+  --cinza-branco:  #f2f0ee;   /* Cinza meio branco (fundo principal) */
+  --cinza-claro:   #e8e5e2;   /* Cinza claro (superfícies) */
+  --cinza-medio:   #c8c4bf;   /* Cinza médio (bordas) */
+  --cinza-texto:   #6b6560;   /* Cinza para textos secundários */
+
+  --marsala:       #8b3a3a;   /* Vermelho marsala (cor de destaque) */
+  --marsala-claro: #c46060;   /* Marsala mais claro */
+  --marsala-bg:    #f0e0e0;   /* Fundo marsala suave */
+
+  /* --- Texto --- */
+  --texto-principal: #2d2420;   /* Quase preto quente */
+  --texto-secundario: #5a5450;  /* Cinza escuro quente */
+  --texto-suave:     #9a9490;   /* Cinza claro */
+
+  /* --- Fundos --- */
+  --fundo-pagina:   #f2f0ee;    /* Cinza meio branco */
+  --fundo-secao:    #ebe8e5;    /* Levemente mais escuro */
+  --fundo-card:     #faf9f8;    /* Branco quentinho */
+  --fundo-escuro:   #3d2e2e;    /* Fundo escuro com tom marsala */
+
+  /* --- Tipografia --- */
+  --fonte-display: 'Cormorant Garamond', Georgia, serif;
+  --fonte-body:    'DM Sans', -apple-system, sans-serif;
+
+  /* --- Espaçamentos --- */
+  --espaco-xs:  0.25rem;
+  --espaco-sm:  0.5rem;
+  --espaco-md:  1rem;
+  --espaco-lg:  2rem;
+  --espaco-xl:  4rem;
+  --espaco-2xl: 8rem;
+
+  /* --- Bordas --- */
+  --raio-sm:  6px;
+  --raio-md:  12px;
+  --raio-lg:  20px;
+  --raio-xl:  32px;
+  --raio-full: 9999px;
+
+  /* --- Sombras --- */
+  --sombra-suave: 0 2px 12px rgba(45,36,32,0.08);
+  --sombra-media: 0 4px 24px rgba(45,36,32,0.12);
+  --sombra-forte: 0 8px 48px rgba(45,36,32,0.18);
+
+  /* --- Transições --- */
+  --trans-rapida: 0.15s ease;
+  --trans-media:  0.3s ease;
+  --trans-lenta:  0.6s ease;
+}
+
+
+/* ==============================================
+   2. RESET E BASE
+   ============================================== */
+
+/* Box-sizing global */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Base do documento */
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  /* Evita salto horizontal ao abrir scrollbar */
+  overflow-x: hidden;
+}
+
+/* Body principal */
+body {
+  font-family: var(--fonte-body);
+  background-color: var(--fundo-pagina);
+  color: var(--texto-principal);
+  line-height: 1.6;
+  /* Cursor customizado — esconde o padrão */
+  cursor: none;
+  overflow-x: hidden;
+}
+
+/* Remove cursor none em dispositivos touch */
+@media (hover: none) {
+  body { cursor: auto; }
+}
+
+/* Links base */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Imagens responsivas por padrão */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Botões: remove estilo padrão */
+button {
+  font-family: var(--fonte-body);
+  cursor: none;
+  border: none;
+  background: none;
+}
+
+/* Lista sem estilo */
+ul {
+  list-style: none;
+}
+
+
+/* ==============================================
+   3. CURSOR PERSONALIZADO
+   ============================================== */
+
+/* Anel externo do cursor */
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 32px;
+  height: 32px;
+  border: 1.5px solid var(--marsala);
+  border-radius: 50%;
+  pointer-events: none;          /* Não bloqueia cliques */
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: width 0.2s, height 0.2s, border-color 0.2s, opacity 0.2s;
+  mix-blend-mode: multiply;       /* Blend com o fundo */
+}
+
+/* Ponto central do cursor */
+.cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  background-color: var(--marsala);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 10000;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s;
+}
+
+/* Estado hover — cursor expandido */
+.cursor.hovered {
+  width: 48px;
+  height: 48px;
+  border-color: var(--marsala-claro);
+  background: rgba(139,58,58,0.06);
+}
+
+/* Oculta cursores em touch */
+@media (hover: none) {
+  .cursor, .cursor-dot { display: none; }
+}
+
+
+/* ==============================================
+   4. TIPOGRAFIA
+   ============================================== */
+
+/* Títulos de seção */
+.section-title {
+  font-family: var(--fonte-display);
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 600;
+  color: var(--texto-principal);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+/* Versão clara do título de seção */
+.section-title--light {
+  color: var(--cinza-branco);
+}
+
+/* Subtítulo de seção */
+.section-subtitle {
+  font-size: 1rem;
+  color: var(--texto-secundario);
+  margin-top: var(--espaco-sm);
+  font-weight: 300;
+}
+
+.section-subtitle--light {
+  color: rgba(242,240,238,0.7);
+}
+
+/* Tag acima do título */
+.section-tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--marsala);
+  background: var(--marsala-bg);
+  padding: 0.3em 0.9em;
+  border-radius: var(--raio-full);
+  margin-bottom: var(--espaco-md);
+}
+
+.section-tag--light {
+  color: var(--cinza-branco);
+  background: rgba(255,255,255,0.15);
+}
+
+/* Cabeçalho de seção */
+.section-header {
+  text-align: center;
+  margin-bottom: var(--espaco-xl);
+}
+
+.section-header--light {
+  /* Para seções com fundo escuro */
+}
+
+
+/* ==============================================
+   5. LAYOUT — CONTAINER E GRID
+   ============================================== */
+
+/* Container centralizado */
+.container {
+  width: min(1200px, 90vw);
+  margin-inline: auto;
+}
+
+/* Seções com padding vertical */
+section {
+  padding-block: var(--espaco-xl);
+}
+
+
+/* ==============================================
+   6. HEADER E NAVEGAÇÃO
+   ============================================== */
+
+/* Header fixo no topo */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  /* Glassmorphism suave */
+  background: rgba(242,240,238,0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--trans-media), box-shadow var(--trans-media);
+}
+
+/* Header com scroll — adiciona borda */
+.site-header.scrolled {
+  border-bottom-color: var(--cinza-medio);
+  box-shadow: var(--sombra-suave);
+}
+
+/* Conteúdo interno do header */
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  width: min(1200px, 90vw);
+  margin-inline: auto;
+}
+
+/* Logo */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--fonte-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--texto-principal);
+  transition: color var(--trans-rapida);
+}
+
+.logo:hover {
+  color: var(--marsala);
+}
+
+/* Ícone de coração no logo */
+.logo-icon {
+  color: var(--marsala);
+  font-size: 1.1em;
+  /* Animação de pulso contínua */
+  animation: heartbeat 1.4s ease-in-out infinite;
+}
+
+/* Animação de batimento do coração */
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  14%       { transform: scale(1.2); }
+  28%       { transform: scale(1); }
+  42%       { transform: scale(1.15); }
+  56%       { transform: scale(1); }
+}
+
+/* Links de navegação */
+.nav-link {
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--texto-secundario);
+  padding: 0.4em 0.75em;
+  border-radius: var(--raio-sm);
+  transition: color var(--trans-rapida), background var(--trans-rapida);
+  position: relative;
+}
+
+.nav-link::after {
+  /* Underline animado */
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0.75em;
+  right: 0.75em;
+  height: 1.5px;
+  background: var(--marsala);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform var(--trans-rapida);
+}
+
+.nav-link:hover {
+  color: var(--marsala);
+}
+
+.nav-link:hover::after {
+  transform: scaleX(1);
+}
+
+/* Nav principal — flex row */
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+/* Botão hamburguer (mobile) */
+.hamburger {
+  display: none;          /* Oculto no desktop */
+  flex-direction: column;
+  gap: 5px;
+  padding: 4px;
+}
+
+.hamburger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--texto-principal);
+  border-radius: var(--raio-full);
+  transition: transform var(--trans-media), opacity var(--trans-media);
+}
+
+/* Estado aberto do hamburguer */
+.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+
+/* ==============================================
+   7. HERO — SEÇÃO INICIAL
+   ============================================== */
+
+/* Container do hero */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: var(--espaco-xl);
+  padding-top: 80px;              /* Compensa o header fixo */
+  padding-inline: min(80px, 5vw);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Fundo do hero com gradiente sutil */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 60% at 20% 50%, rgba(232,213,213,0.4) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 40% at 80% 30%, rgba(200,216,232,0.3) 0%, transparent 70%);
+  z-index: 0;
+}
+
+/* Partículas decorativas de fundo */
+.hero-particles {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Cada partícula (gerada pelo JS) */
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0;
+  animation: float-particle 8s ease-in-out infinite;
+}
+
+@keyframes float-particle {
+  0%   { opacity: 0; transform: translateY(0) scale(0.5); }
+  20%  { opacity: 0.6; }
+  80%  { opacity: 0.4; }
+  100% { opacity: 0; transform: translateY(-120px) scale(1.2); }
+}
+
+/* Conteúdo textual do hero */
+.hero-content {
+  position: relative;
+  z-index: 1;
+}
+
+/* Tag do hero */
+.hero-tag {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--marsala);
+  border: 1px solid var(--marsala-claro);
+  padding: 0.35em 0.9em;
+  border-radius: var(--raio-full);
+  margin-bottom: var(--espaco-lg);
+  /* Animação de entrada */
+  animation: fade-up 0.8s ease both;
+}
+
+/* Título principal do hero */
+.hero-title {
+  font-family: var(--fonte-display);
+  font-size: clamp(3.5rem, 8vw, 6.5rem);
+  line-height: 0.95;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  margin-bottom: var(--espaco-lg);
+  animation: fade-up 0.8s 0.1s ease both;
+}
+
+/* Linha de título — cada linha entra separada */
+.title-line {
+  display: block;
+  color: var(--texto-principal);
+}
+
+/* Linha itálica do título */
+.title-italic {
+  font-style: italic;
+  color: var(--marsala);
+}
+
+/* Subtítulo do hero */
+.hero-subtitle {
+  font-size: 1.1rem;
+  color: var(--texto-secundario);
+  max-width: 460px;
+  font-weight: 300;
+  line-height: 1.7;
+  margin-bottom: var(--espaco-xl);
+  animation: fade-up 0.8s 0.2s ease both;
+}
+
+/* Stats do hero */
+.hero-stats {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-lg);
+  margin-bottom: var(--espaco-xl);
+  animation: fade-up 0.8s 0.3s ease both;
+}
+
+/* Item individual de stat */
+.stat-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-number {
+  font-family: var(--fonte-display);
+  font-size: 2.5rem;
+  font-weight: 600;
+  color: var(--texto-principal);
+  line-height: 1;
+}
+
+.stat-unit {
+  font-size: 0.85rem;
+  color: var(--marsala);
+  font-weight: 500;
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  color: var(--texto-suave);
+  font-weight: 300;
+  margin-top: 2px;
+}
+
+/* Divisor entre stats */
+.stat-divider {
+  width: 1px;
+  height: 40px;
+  background: var(--cinza-medio);
+  flex-shrink: 0;
+}
+
+/* Botão CTA do hero */
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--cinza-branco);
+  background: var(--marsala);
+  padding: 0.9em 1.8em;
+  border-radius: var(--raio-full);
+  transition: background var(--trans-media), transform var(--trans-media), box-shadow var(--trans-media);
+  animation: fade-up 0.8s 0.4s ease both;
+}
+
+.hero-cta:hover {
+  background: var(--marsala-claro);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(139,58,58,0.25);
+}
+
+/* Seta animada dentro do CTA */
+.cta-arrow {
+  display: inline-block;
+  animation: bounce-arrow 1.5s ease-in-out infinite;
+}
+
+@keyframes bounce-arrow {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(4px); }
+}
+
+/* Área visual do hero (GIF + cards) */
+.hero-visual {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  animation: fade-in 1s 0.5s ease both;
+}
+
+/* Container do GIF principal */
+.gif-container {
+  position: relative;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid var(--rosa-medio);
+  box-shadow: var(--sombra-forte), 0 0 0 8px var(--rosa-claro);
+  background: #0d0808;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* GIF do coração — contain exibe o GIF completo sem cortes */
+.heart-gif {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+/* Overlay no GIF */
+.gif-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 0.75rem;
+  background: linear-gradient(transparent, rgba(45,36,32,0.7));
+  color: white;
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+/* Cards flutuantes */
+.floating-card {
+  position: absolute;
+  background: var(--fundo-card);
+  border: 1px solid var(--cinza-claro);
+  border-radius: var(--raio-md);
+  padding: 0.75rem 1rem;
+  box-shadow: var(--sombra-media);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+}
+
+/* Card de BPM — posicionado no topo esquerdo */
+.card-bpm {
+  top: 0;
+  left: -60px;
+  flex-direction: column;
+  align-items: flex-start;
+  animation: float-card 4s ease-in-out infinite;
+}
+
+/* Card de pressão — posicionado no fundo direito */
+.card-pressure {
+  bottom: 20px;
+  right: -40px;
+  animation: float-card 4s ease-in-out infinite 2s;
+}
+
+@keyframes float-card {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-8px); }
+}
+
+.fc-icon {
+  color: var(--marsala);
+  font-size: 1.1rem;
+}
+
+.fc-value {
+  font-family: var(--fonte-display);
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--texto-principal);
+  line-height: 1;
+}
+
+.fc-unit {
+  font-size: 0.7rem;
+  color: var(--marsala);
+  margin-left: 2px;
+}
+
+.fc-label {
+  font-size: 0.7rem;
+  color: var(--texto-suave);
+}
+
+
+/* ==============================================
+   8. SEÇÃO INTRODUÇÃO
+   ============================================== */
+
+.intro-section {
+  background: var(--fundo-secao);
+}
+
+/* Grid intro: texto + visual */
+.intro-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--espaco-xl);
+  align-items: center;
+}
+
+/* Parágrafo de destaque */
+.intro-lead {
+  font-size: 1.15rem;
+  color: var(--texto-principal);
+  line-height: 1.7;
+  margin-bottom: var(--espaco-md);
+}
+
+.intro-text p {
+  font-size: 0.95rem;
+  color: var(--texto-secundario);
+  line-height: 1.7;
+  margin-bottom: var(--espaco-md);
+}
+
+.intro-text strong {
+  color: var(--marsala);
+  font-weight: 500;
+}
+
+.intro-text em {
+  color: var(--azul-escuro);
+  font-style: normal;
+  font-weight: 500;
+}
+
+/* Lista de destaques */
+.intro-highlights {
+  margin-top: var(--espaco-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.intro-highlights li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+  color: var(--texto-secundario);
+}
+
+/* Ponto decorativo da lista */
+.hi-dot {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  background: var(--marsala);
+  border-radius: 50%;
+  margin-top: 0.4em;
+}
+
+/* Container do GIF intro */
+.intro-gif-wrap {
+  position: relative;
+  border-radius: var(--raio-lg);
+  overflow: hidden;
+  border: 1px solid var(--cinza-claro);
+  box-shadow: var(--sombra-media);
+  background: #0d1520;
+  background-size: cover;
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* GIF da intro — auto height preserva a proporção nativa */
+.intro-gif {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  object-position: center;
+  display: block;
+}
+
+.intro-gif-caption {
+  padding: 0.75rem 1rem;
+  background: var(--fundo-card);
+  font-size: 0.8rem;
+  color: var(--texto-suave);
+  text-align: center;
+  border-top: 1px solid var(--cinza-claro);
+}
+
+/* Badges de info */
+.info-badges {
+  display: flex;
+  gap: var(--espaco-md);
+  margin-top: var(--espaco-md);
+}
+
+.badge {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 0.9rem;
+  border-radius: var(--raio-md);
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-align: center;
+}
+
+.badge small {
+  font-size: 0.75rem;
+  font-weight: 300;
+  opacity: 0.8;
+}
+
+.badge-icon {
+  font-size: 1.2rem;
+}
+
+/* Badge marsala */
+.badge-marsala {
+  background: var(--marsala-bg);
+  color: var(--marsala);
+  border: 1px solid var(--rosa-escuro);
+}
+
+/* Badge azul */
+.badge-blue {
+  background: rgba(200,216,232,0.4);
+  color: var(--azul-escuro);
+  border: 1px solid var(--azul-medio);
+}
+
+
+/* ==============================================
+   9. SEÇÃO FASES
+   ============================================== */
+
+.fases-section {
+  background: var(--fundo-pagina);
+}
+
+/* Timeline horizontal */
+.phases-timeline {
+  position: relative;
+  margin-bottom: var(--espaco-xl);
+}
+
+/* Trilha de fundo da timeline */
+.timeline-track {
+  position: absolute;
+  top: 28px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--cinza-claro);
+  z-index: 0;
+}
+
+/* Barra de progresso da timeline */
+.timeline-progress {
+  height: 100%;
+  background: var(--marsala);
+  transition: width var(--trans-lenta);
+  width: 0%;
+}
+
+/* Nodes da timeline */
+.timeline-nodes {
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  z-index: 1;
+}
+
+/* Cada node/botão da timeline */
+.tnode {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  background: none;
+  cursor: none;
+  transition: color var(--trans-media);
+  text-align: center;
+}
+
+/* Número do node */
+.tnode-num {
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-family: var(--fonte-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  background: var(--cinza-claro);
+  color: var(--texto-suave);
+  border: 2px solid var(--cinza-medio);
+  transition: all var(--trans-media);
+}
+
+/* Label do node */
+.tnode-label {
+  font-size: 0.7rem;
+  color: var(--texto-suave);
+  line-height: 1.3;
+  max-width: 90px;
+  transition: color var(--trans-media);
+}
+
+/* Estado ativo do node */
+.tnode.active .tnode-num {
+  background: var(--marsala);
+  color: white;
+  border-color: var(--marsala);
+  box-shadow: 0 0 0 4px var(--marsala-bg);
+}
+
+.tnode.active .tnode-label {
+  color: var(--marsala);
+  font-weight: 500;
+}
+
+/* Estado visitado do node */
+.tnode.visited .tnode-num {
+  background: var(--rosa-claro);
+  color: var(--marsala);
+  border-color: var(--rosa-escuro);
+}
+
+/* Hover do node */
+.tnode:hover .tnode-num {
+  border-color: var(--marsala-claro);
+  color: var(--marsala);
+}
+
+/* Painel de detalhes da fase */
+.phase-detail-panel {
+  position: relative;
+  background: var(--fundo-card);
+  border: 1px solid var(--cinza-claro);
+  border-radius: var(--raio-xl);
+  padding: var(--espaco-xl);
+  box-shadow: var(--sombra-media);
+  /* Animação de transição entre fases */
+  animation: panel-appear 0.4s ease;
+  overflow: hidden;
+}
+
+@keyframes panel-appear {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Botões de navegação prev/next */
+.phase-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid var(--cinza-medio);
+  background: var(--fundo-card);
+  color: var(--texto-secundario);
+  font-size: 1.4rem;
+  cursor: none;
+  z-index: 2;
+  transition: all var(--trans-rapida);
+}
+
+.phase-nav:hover {
+  background: var(--marsala);
+  color: white;
+  border-color: var(--marsala);
+}
+
+.phase-nav.prev { left: -20px; }
+.phase-nav.next { right: -20px; }
+
+/* Conteúdo interno do painel de fases */
+.phase-detail-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--espaco-xl);
+  align-items: start;
+}
+
+/* Número grande da fase */
+.pd-num {
+  font-family: var(--fonte-display);
+  font-size: 5rem;
+  font-weight: 600;
+  color: var(--cinza-claro);
+  line-height: 1;
+  margin-bottom: 0.25rem;
+}
+
+/* Nome da fase */
+.pd-name {
+  font-family: var(--fonte-display);
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: var(--texto-principal);
+  margin-bottom: var(--espaco-md);
+  line-height: 1.2;
+}
+
+/* Descrição da fase */
+.pd-desc {
+  font-size: 0.95rem;
+  color: var(--texto-secundario);
+  line-height: 1.7;
+  margin-bottom: var(--espaco-lg);
+}
+
+/* Mecânica da fase */
+.pd-mechanism {
+  font-size: 0.9rem;
+  color: var(--texto-secundario);
+  line-height: 1.7;
+  padding: var(--espaco-md);
+  background: var(--fundo-secao);
+  border-radius: var(--raio-md);
+  border-left: 3px solid var(--marsala);
+  margin-bottom: var(--espaco-lg);
+}
+
+.pd-mechanism strong {
+  color: var(--marsala);
+}
+
+/* Grid de métricas da fase */
+.pd-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+
+/* Card de métrica individual */
+.pd-metric {
+  background: var(--fundo-secao);
+  border-radius: var(--raio-md);
+  padding: 0.875rem;
+  text-align: center;
+  border: 1px solid var(--cinza-claro);
+}
+
+.pd-metric-value {
+  font-family: var(--fonte-display);
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--texto-principal);
+  display: block;
+  line-height: 1;
+}
+
+.pd-metric-unit {
+  font-size: 0.7rem;
+  color: var(--marsala);
+  font-weight: 500;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.pd-metric-label {
+  font-size: 0.7rem;
+  color: var(--texto-suave);
+  display: block;
+}
+
+/* Lado direito do painel: válvulas e estado */
+.pd-right {}
+
+/* Status das válvulas */
+.pd-valves-title {
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--texto-suave);
+  margin-bottom: 0.75rem;
+}
+
+.pd-valves-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: var(--espaco-lg);
+}
+
+.pd-valve-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 0.875rem;
+  background: var(--fundo-secao);
+  border-radius: var(--raio-sm);
+  font-size: 0.85rem;
+}
+
+.pd-valve-name {
+  color: var(--texto-secundario);
+}
+
+/* Badge de estado da válvula */
+.pd-valve-state {
+  font-size: 0.7rem;
+  font-weight: 500;
+  padding: 0.2em 0.7em;
+  border-radius: var(--raio-full);
+}
+
+.pd-valve-state.aberta {
+  background: rgba(29,158,117,0.1);
+  color: #0f6e56;
+}
+
+.pd-valve-state.fechada {
+  background: var(--marsala-bg);
+  color: var(--marsala-claro);
+}
+
+/* Bulha cardíaca na fase */
+.pd-bulha {
+  padding: 0.875rem;
+  border-radius: var(--raio-md);
+  font-size: 0.9rem;
+  margin-bottom: var(--espaco-lg);
+}
+
+.pd-bulha.tem-bulha {
+  background: rgba(200,216,232,0.3);
+  border: 1px solid var(--azul-medio);
+  color: var(--azul-escuro);
+}
+
+.pd-bulha.sem-bulha {
+  background: var(--fundo-secao);
+  border: 1px solid var(--cinza-claro);
+  color: var(--texto-suave);
+}
+
+/* Estado geral da fase */
+.pd-estado {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.pd-estado-badge {
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 0.3em 0.8em;
+  border-radius: var(--raio-full);
+}
+
+.pd-estado-badge.sistole {
+  background: var(--marsala-bg);
+  color: var(--marsala);
+}
+
+.pd-estado-badge.diastole {
+  background: rgba(200,216,232,0.4);
+  color: var(--azul-escuro);
+}
+
+
+/* ==============================================
+   10. SEÇÃO VÁLVULAS
+   ============================================== */
+
+/* Fundo escuro com tom marsala */
+.valvulas-section {
+  background: var(--fundo-escuro);
+  padding-block: var(--espaco-2xl);
+}
+
+/* Grid das válvulas */
+.valves-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--espaco-md);
+  margin-bottom: var(--espaco-xl);
+}
+
+/* Card de válvula */
+.valve-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--raio-lg);
+  padding: 1.5rem;
+  transition: background var(--trans-media), border-color var(--trans-media), transform var(--trans-media);
+  cursor: none;
+}
+
+.valve-card:hover {
+  background: rgba(255,255,255,0.1);
+  border-color: rgba(232,213,213,0.4);
+  transform: translateY(-4px);
+}
+
+/* Wrapper do ícone SVG da válvula */
+.valve-icon-wrap {
+  width: 64px;
+  height: 64px;
+  margin-bottom: 1rem;
+  color: var(--rosa-claro);
+  transition: color var(--trans-media);
+}
+
+.valve-card:hover .valve-icon-wrap {
+  color: var(--marsala-claro);
+}
+
+.valve-svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Nome da válvula */
+.valve-name {
+  font-family: var(--fonte-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--cinza-branco);
+  margin-bottom: 0.25rem;
+}
+
+/* Tipo da válvula */
+.valve-type {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--rosa-claro);
+  opacity: 0.7;
+  margin-bottom: 0.75rem;
+}
+
+/* Descrição da válvula */
+.valve-desc {
+  font-size: 0.85rem;
+  color: rgba(242,240,238,0.65);
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+.valve-desc strong {
+  color: var(--rosa-claro);
+}
+
+/* Fases em que a válvula está aberta */
+.valve-phases {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.vp-label {
+  font-size: 0.7rem;
+  color: rgba(242,240,238,0.5);
+}
+
+.vp-badge {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 0.7rem;
+  font-weight: 500;
+  background: rgba(200,216,232,0.2);
+  color: var(--azul-claro);
+  border: 1px solid rgba(200,216,232,0.3);
+}
+
+/* Badge marsala para fases das semilunares */
+.vp-badge--marsala {
+  background: rgba(196,96,96,0.2);
+  color: var(--marsala-claro);
+  border-color: rgba(196,96,96,0.3);
+}
+
+/* Linha com GIF das válvulas */
+.valves-gif-row {
+  display: flex;
+  justify-content: center;
+}
+
+.vgif-wrap {
+  max-width: 420px;
+  text-align: center;
+  background: #1a0d0d;
+  border-radius: var(--raio-lg);
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+/* GIF das válvulas — contain para exibir completo */
+.valves-gif {
+  width: 100vw;
+  height: 100vh;
+  max-width: 450px;
+  max-height: 450px;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+  border-radius: var(--raio-lg) var(--raio-lg) 0 0;
+}
+
+.vgif-caption {
+  margin-top: 0.75rem;
+  font-size: 0.8rem;
+  color: rgba(242,240,238,0.5);
+}
+
+
+/* ==============================================
+   11. SEÇÃO BULHAS
+   ============================================== */
+
+.bulhas-section {
+  background: var(--fundo-secao);
+}
+
+/* Grid das bulhas */
+.bulhas-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--espaco-lg);
+}
+
+/* Card de bulha */
+.bulha-card {
+  background: var(--fundo-card);
+  border-radius: var(--raio-xl);
+  padding: 2rem;
+  box-shadow: var(--sombra-media);
+  border: 1px solid var(--cinza-claro);
+  transition: transform var(--trans-media);
+}
+
+.bulha-card:hover {
+  transform: translateY(-4px);
+}
+
+/* Header do card de bulha */
+.bulha-header {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-md);
+  margin-bottom: var(--espaco-lg);
+}
+
+/* Número grande da bulha */
+.bulha-num {
+  font-family: var(--fonte-display);
+  font-size: 2.5rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.bulha-card--1 .bulha-num { color: var(--marsala); }
+.bulha-card--2 .bulha-num { color: var(--azul-escuro); }
+
+/* Ondas sonoras animadas */
+.bulha-wave {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 30px;
+}
+
+.bulha-wave span {
+  display: block;
+  width: 4px;
+  border-radius: 2px;
+  animation: wave-anim 1.2s ease-in-out infinite;
+}
+
+/* Altura diferente para cada barra */
+.bulha-wave span:nth-child(1) { height: 10px; animation-delay: 0s; }
+.bulha-wave span:nth-child(2) { height: 20px; animation-delay: 0.1s; }
+.bulha-wave span:nth-child(3) { height: 28px; animation-delay: 0.2s; }
+.bulha-wave span:nth-child(4) { height: 20px; animation-delay: 0.3s; }
+.bulha-wave span:nth-child(5) { height: 12px; animation-delay: 0.4s; }
+
+.bulha-card--1 .bulha-wave span { background: var(--marsala-claro); }
+.bulha-card--2 .bulha-wave span { background: var(--azul-escuro); }
+
+/* Animação das ondas sonoras */
+@keyframes wave-anim {
+  0%, 100% { transform: scaleY(1); }
+  50%       { transform: scaleY(0.4); }
+}
+
+/* Título da bulha */
+.bulha-card h3 {
+  font-family: var(--fonte-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--texto-principal);
+  margin-bottom: 0.25rem;
+}
+
+/* Representação sonora */
+.bulha-sound {
+  font-family: var(--fonte-display);
+  font-size: 2rem;
+  font-style: italic;
+  margin-bottom: var(--espaco-md);
+}
+
+.bulha-card--1 .bulha-sound { color: var(--marsala); }
+.bulha-card--2 .bulha-sound { color: var(--azul-escuro); }
+
+/* Descrição da bulha */
+.bulha-desc {
+  font-size: 0.9rem;
+  color: var(--texto-secundario);
+  line-height: 1.7;
+  margin-bottom: var(--espaco-md);
+}
+
+.bulha-desc strong {
+  color: var(--marsala);
+  font-weight: 500;
+}
+
+/* Meta da bulha */
+.bulha-meta {
+  display: flex;
+  gap: var(--espaco-md);
+  font-size: 0.75rem;
+  color: var(--texto-suave);
+  border-top: 1px solid var(--cinza-claro);
+  padding-top: var(--espaco-md);
+}
+
+
+/* ==============================================
+   12. SEÇÃO QUIZ
+   ============================================== */
+
+.quiz-section {
+  background: var(--fundo-pagina);
+}
+
+/* Container principal do quiz */
+.quiz-container {
+  max-width: 720px;
+  margin-inline: auto;
+  background: var(--fundo-card);
+  border-radius: var(--raio-xl);
+  padding: var(--espaco-xl);
+  box-shadow: var(--sombra-forte);
+  border: 1px solid var(--cinza-claro);
+}
+
+/* Barra de progresso do quiz */
+.quiz-progress-wrap {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-md);
+  margin-bottom: var(--espaco-xl);
+}
+
+.quiz-progress-bar {
+  flex: 1;
+  height: 6px;
+  background: var(--cinza-claro);
+  border-radius: var(--raio-full);
+  overflow: hidden;
+}
+
+.quiz-progress-fill {
+  height: 100%;
+  background: var(--marsala);
+  border-radius: var(--raio-full);
+  transition: width 0.5s ease;
+  width: 10%;
+}
+
+.quiz-progress-label {
+  font-size: 0.8rem;
+  color: var(--texto-suave);
+  white-space: nowrap;
+}
+
+/* Área da pergunta */
+.quiz-question-area {
+  margin-bottom: var(--espaco-lg);
+}
+
+/* Número da pergunta */
+.q-number {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--marsala);
+  margin-bottom: 0.5rem;
+}
+
+/* Texto da pergunta */
+.q-text {
+  font-family: var(--fonte-display);
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--texto-principal);
+  line-height: 1.35;
+}
+
+/* Grid de opções do quiz */
+.quiz-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-bottom: var(--espaco-lg);
+}
+
+/* Botão de opção */
+.quiz-option {
+  padding: 1rem 1.25rem;
+  border-radius: var(--raio-md);
+  border: 1.5px solid var(--cinza-medio);
+  background: var(--fundo-secao);
+  color: var(--texto-principal);
+  font-size: 0.9rem;
+  line-height: 1.4;
+  text-align: left;
+  cursor: none;
+  transition: all var(--trans-rapida);
+  font-family: var(--fonte-body);
+}
+
+.quiz-option:hover:not(:disabled) {
+  border-color: var(--marsala);
+  background: var(--marsala-bg);
+  color: var(--marsala);
+}
+
+/* Estado correto */
+.quiz-option.correct {
+  border-color: #1D9E75;
+  background: rgba(29,158,117,0.08);
+  color: #0f6e56;
+}
+
+/* Estado incorreto */
+.quiz-option.incorrect {
+  border-color: var(--marsala);
+  background: var(--marsala-bg);
+  color: var(--marsala);
+}
+
+/* Opção desabilitada após responder */
+.quiz-option:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* Feedback de resposta */
+.quiz-feedback {
+  padding: var(--espaco-md);
+  border-radius: var(--raio-md);
+  margin-bottom: var(--espaco-lg);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.quiz-feedback.feedback-correct {
+  background: rgba(29,158,117,0.08);
+  border: 1px solid rgba(29,158,117,0.3);
+  color: #0f6e56;
+}
+
+.quiz-feedback.feedback-incorrect {
+  background: var(--marsala-bg);
+  border: 1px solid var(--rosa-escuro);
+  color: var(--marsala);
+}
+
+/* Botão próxima pergunta */
+.quiz-next-btn {
+  display: block;
+  width: 100%;
+  padding: 1rem;
+  background: var(--marsala);
+  color: white;
+  border-radius: var(--raio-md);
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: none;
+  transition: background var(--trans-rapida), transform var(--trans-rapida);
+  font-family: var(--fonte-body);
+}
+
+.quiz-next-btn:hover {
+  background: var(--marsala-claro);
+  transform: translateY(-1px);
+}
+
+/* Container de resultado */
+.quiz-result {
+  max-width: 480px;
+  margin-inline: auto;
+}
+
+.result-inner {
+  background: var(--fundo-card);
+  border-radius: var(--raio-xl);
+  padding: var(--espaco-xl);
+  text-align: center;
+  box-shadow: var(--sombra-forte);
+  border: 1px solid var(--cinza-claro);
+}
+
+/* GIF de resultado */
+.result-gif {
+  background-size: cover;
+  width: 300px;
+  height: auto;
+  object-fit: contain;
+  object-position: cen;
+  border-radius: var(--raio-lg);
+  margin-inline: auto;
+  margin-bottom: var(--espaco-lg);
+  border: 3px solid var(--rosa-medio);
+  background: #f2f0ee;
+  display: block;
+}
+
+/* Pontuação final */
+.result-score-wrap {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.result-score {
+  font-family: var(--fonte-display);
+  font-size: 4rem;
+  font-weight: 600;
+  color: var(--marsala);
+  line-height: 1;
+}
+
+.result-total {
+  font-family: var(--fonte-display);
+  font-size: 2rem;
+  color: var(--texto-suave);
+}
+
+.result-title {
+  font-family: var(--fonte-display);
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: var(--texto-principal);
+  margin-bottom: 0.5rem;
+}
+
+.result-msg {
+  font-size: 0.9rem;
+  color: var(--texto-secundario);
+  margin-bottom: var(--espaco-xl);
+  line-height: 1.6;
+}
+
+/* Botão de refazer quiz */
+.quiz-retry-btn {
+  padding: 0.9rem 2rem;
+  background: var(--marsala);
+  color: white;
+  border-radius: var(--raio-full);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: none;
+  transition: all var(--trans-media);
+  font-family: var(--fonte-body);
+}
+
+.quiz-retry-btn:hover {
+  background: var(--marsala-claro);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(139,58,58,0.25);
+}
+
+
+/* ==============================================
+   13. FOOTER
+   ============================================== */
+
+.site-footer {
+  background: var(--fundo-escuro);
+  padding-block: var(--espaco-lg);
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+.footer-inner {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--fonte-display);
+  font-size: 1.1rem;
+  color: var(--cinza-branco);
+}
+
+.footer-brand .logo-icon {
+  color: var(--marsala-claro);
+  animation: heartbeat 1.4s ease-in-out infinite;
+}
+
+.footer-text {
+  font-size: 0.8rem;
+  color: rgba(242,240,238,0.5);
+  max-width: 400px;
+}
+
+.footer-copy {
+  font-size: 0.75rem;
+  color: rgba(242,240,238,0.3);
+}
+
+
+/* ==============================================
+   14. ANIMAÇÕES DE ENTRADA (SCROLL)
+   ============================================== */
+
+/* Elementos que serão revelados no scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Delay escalonado para grupos */
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* Animações básicas de entrada */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+
+/* ==============================================
+   15. RESPONSIVIDADE
+   ============================================== */
+
+/* Tablet (≤ 1024px) */
+@media (max-width: 1024px) {
+
+  /* Hero em uma coluna */
+  .hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding-top: 100px;
+    padding-inline: 5vw;
+  }
+
+  .hero-content {
+    order: 2;
+  }
+
+  .hero-visual {
+    order: 1;
+    margin-inline: auto;
+  }
+
+  .hero-subtitle {
+    margin-inline: auto;
+  }
+
+  .hero-stats {
+    justify-content: center;
+  }
+
+  /* Grid intro em uma coluna */
+  .intro-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Grid de válvulas: 2 colunas */
+  .valves-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Painel de fases em uma coluna */
+  .phase-detail-inner {
+    grid-template-columns: 1fr;
+  }
+
+  /* Oculta nav e mostra hamburguer */
+  .main-nav {
+    display: none;
+    position: fixed;
+    top: 64px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    background: rgba(242,240,238,0.97);
+    backdrop-filter: blur(12px);
+    padding: var(--espaco-lg);
+    gap: 0.5rem;
+    border-bottom: 1px solid var(--cinza-medio);
+    z-index: 99;
+  }
+
+  .main-nav.open {
+    display: flex;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+}
+
+/* Mobile (≤ 640px) */
+@media (max-width: 640px) {
+
+  /* Timeline em grid 2x3 */
+  .timeline-nodes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+  }
+
+  .timeline-track { display: none; }
+
+  /* Opções do quiz em coluna única */
+  .quiz-options {
+    grid-template-columns: 1fr;
+  }
+
+  /* Bulhas em coluna única */
+  .bulhas-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Válvulas em coluna única */
+  .valves-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Cards flutuantes ocultos no mobile */
+  .floating-card {
+    display: none;
+  }
+
+  /* GIF do hero menor */
+  .gif-container {
+    width: 240px;
+    height: 240px;
+  }
+
+  /* Botões nav ocultos no mobile */
+  .phase-nav {
+    display: none;
+  }
+
+  /* Métricas em 2 colunas */
+  .pd-metrics {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

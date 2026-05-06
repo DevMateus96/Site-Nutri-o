@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <!-- =============================================
+       META E CONFIGURAÇÕES BÁSICAS
+       ============================================= -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ciclo Cardíaco — Fisiologia Cardiovascular</title>
+
+  <!-- Fontes Google: Cormorant Garamond (display elegante) + DM Sans (corpo) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <!-- Folha de estilos principal -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- =============================================
+       CURSOR PERSONALIZADO
+       ============================================= -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-dot" id="cursor-dot"></div>
+
+  <!-- =============================================
+       HEADER / NAVEGAÇÃO
+       ============================================= -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <!-- Logo com ícone de coração animado -->
+      <a href="#hero" class="logo">
+        <span class="logo-icon">♥</span>
+        <span class="logo-text">Ciclo Cardíaco</span>
+      </a>
+
+      <!-- Menu de navegação principal -->
+      <nav class="main-nav" id="main-nav">
+        <a href="#hero"   class="nav-link">Início</a>
+        <a href="#intro"  class="nav-link">Introdução</a>
+        <a href="#fases"  class="nav-link">As Fases</a>
+        <a href="#valvulas" class="nav-link">Válvulas</a>
+        <a href="#quiz"   class="nav-link">Quiz</a>
+      </nav>
+
+      <!-- Botão hamburguer para mobile -->
+      <button class="hamburger" id="hamburger" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- =============================================
+       SEÇÃO HERO — TELA INICIAL
+       ============================================= -->
+  <section class="hero" id="hero">
+    <!-- Partículas decorativas de fundo -->
+    <div class="hero-particles" id="hero-particles"></div>
+
+    <!-- Conteúdo principal do hero -->
+    <div class="hero-content">
+      <!-- Tag de categoria -->
+      <span class="hero-tag">Fisiologia Cardiovascular</span>
+
+      <!-- Título principal com split animation -->
+      <h1 class="hero-title">
+        <span class="title-line">O Ciclo</span>
+        <span class="title-line title-italic">Cardíaco</span>
+      </h1>
+
+      <!-- Subtítulo descritivo -->
+      <p class="hero-subtitle">
+        A sequência completa de eventos mecânicos, elétricos e sonoros
+        que ocorrem em cada batimento do coração humano.
+      </p>
+
+      <!-- Métricas rápidas do ciclo -->
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-number" data-target="120">0</span>
+          <span class="stat-unit">mL</span>
+          <span class="stat-label">Volume Diastólico Final</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-number" data-target="70">0</span>
+          <span class="stat-unit">mL</span>
+          <span class="stat-label">Débito Sistólico</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-number" data-target="5">0</span>
+          <span class="stat-unit">fases</span>
+          <span class="stat-label">No ciclo completo</span>
+        </div>
+      </div>
+
+      <!-- Botão de chamada para ação -->
+      <a href="#intro" class="hero-cta">
+        Explorar o ciclo
+        <span class="cta-arrow">↓</span>
+      </a>
+    </div>
+
+    <!-- GIF animado do coração batendo (lado direito do hero) -->
+    <div class="hero-visual">
+      <div class="gif-container">
+        <!-- GIF de coração batendo via serviço público -->
+        <img
+          src="https://i.pinimg.com/originals/7b/31/15/7b3115d3ddf1f6d36b5418623b9cfe25.gif"
+          alt="Coração batendo animado"
+          class="heart-gif"
+          loading="eager"
+        />
+        <!-- Overlay de informação sobre o GIF -->
+        <div class="gif-overlay">
+          <span></span>
+        </div>
+      </div>
+
+      <!-- Cards flutuantes com dados -->
+      <div class="floating-card card-bpm">
+        <span class="fc-icon">♥</span>
+        <div>
+          <span class="fc-value">72</span>
+          <span class="fc-unit">bpm</span>
+        </div>
+        <span class="fc-label">Freq. cardíaca normal</span>
+      </div>
+
+      <div class="floating-card card-pressure">
+        <span class="fc-icon">⬆</span>
+        <div>
+          <span class="fc-value">120/80</span>
+        </div>
+        <span class="fc-label">Pressão arterial (mmHg)</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       SEÇÃO INTRODUÇÃO — O QUE É O CICLO CARDÍACO
+       ============================================= -->
+  <section class="intro-section" id="intro">
+    <div class="container">
+
+      <!-- Cabeçalho da seção -->
+      <div class="section-header">
+        <span class="section-tag">Visão Geral</span>
+        <h2 class="section-title">O que é o Ciclo Cardíaco?</h2>
+      </div>
+
+      <!-- Grid com texto + GIF ilustrativo -->
+      <div class="intro-grid">
+
+        <!-- Coluna de texto explicativo -->
+        <div class="intro-text">
+          <p class="intro-lead">
+            O ciclo cardíaco é a <strong>sequência completa de eventos</strong>
+            mecânicos, elétricos e sonoros que ocorrem desde o início de um
+            batimento cardíaco até o início do próximo.
+          </p>
+          <p>
+            Ele garante que o sangue seja bombeado de forma eficiente tanto
+            para os <em>pulmões</em> (circulação pulmonar) quanto para o
+            <em>resto do corpo</em> (circulação sistêmica).
+          </p>
+          <p>
+            O ciclo se divide em <strong>cinco fases</strong> que mostram
+            a transição entre a atividade elétrica, a variação de pressão
+            e o deslocamento de volume sanguíneo dentro das câmaras cardíacas.
+          </p>
+
+          <!-- Lista de destaques -->
+          <ul class="intro-highlights">
+            <li>
+              <span class="hi-dot"></span>
+              <span>Controlado pelo <strong>sistema de condução elétrica</strong> do coração</span>
+            </li>
+            <li>
+              <span class="hi-dot"></span>
+              <span>Envolve <strong>quatro câmaras</strong> e <strong>quatro válvulas</strong></span>
+            </li>
+            <li>
+              <span class="hi-dot"></span>
+              <span>Gera as <strong>bulhas cardíacas</strong> audíveis no estetoscópio</span>
+            </li>
+            <li>
+              <span class="hi-dot"></span>
+              <span>Repete-se cerca de <strong>72 vezes por minuto</strong> em repouso</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Coluna com GIF do sistema cardiovascular -->
+        <div class="intro-visual">
+          <div class="intro-gif-wrap">
+            <img
+              src="https://static.significados.com.br/foto/cardiovascular-2.jpg?width=1024"
+              alt="Sistema cardiovascular animado"
+              class="intro-gif"
+              loading="lazy"
+            />
+            <div class="intro-gif-caption">
+              Circulação sistêmica e pulmonar
+            </div>
+          </div>
+
+          <!-- Badges de informação -->
+          <div class="info-badges">
+            <div class="badge badge-marsala">
+              <span class="badge-icon">⚡</span>
+              Sístole
+              <small>Contração</small>
+            </div>
+            <div class="badge badge-blue">
+              <span class="badge-icon">○</span>
+              Diástole
+              <small>Relaxamento</small>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- fim intro-grid -->
+    </div>
+  </section>
+
+  <!-- =============================================
+       SEÇÃO FASES — AS 5 FASES DO CICLO
+       ============================================= -->
+  <section class="fases-section" id="fases">
+    <div class="container">
+
+      <!-- Cabeçalho -->
+      <div class="section-header">
+        <span class="section-tag">Passo a Passo</span>
+        <h2 class="section-title">As Cinco Fases</h2>
+        <p class="section-subtitle">
+          Clique em cada fase para ver os detalhes completos
+        </p>
+      </div>
+
+      <!-- Timeline horizontal das fases -->
+      <div class="phases-timeline">
+        <!-- Linha de progresso da timeline -->
+        <div class="timeline-track">
+          <div class="timeline-progress" id="timeline-progress"></div>
+        </div>
+
+        <!-- Botões das fases na timeline -->
+        <div class="timeline-nodes">
+          <button class="tnode active" data-phase="0">
+            <span class="tnode-num">01</span>
+            <span class="tnode-label">Enchimento<br>Passivo</span>
+          </button>
+          <button class="tnode" data-phase="1">
+            <span class="tnode-num">02</span>
+            <span class="tnode-label">Sístole<br>Atrial</span>
+          </button>
+          <button class="tnode" data-phase="2">
+            <span class="tnode-num">03</span>
+            <span class="tnode-label">Contração<br>Isovolumétrica</span>
+          </button>
+          <button class="tnode" data-phase="3">
+            <span class="tnode-num">04</span>
+            <span class="tnode-label">Ejeção<br>Ventricular</span>
+          </button>
+          <button class="tnode" data-phase="4">
+            <span class="tnode-num">05</span>
+            <span class="tnode-label">Relaxamento<br>Isovolumétrico</span>
+          </button>
+        </div>
+      </div><!-- fim phases-timeline -->
+
+      <!-- Painel de detalhes da fase selecionada -->
+      <div class="phase-detail-panel" id="phase-detail-panel">
+
+        <!-- Navegação interna anterior/próxima -->
+        <button class="phase-nav prev" id="phase-prev" aria-label="Fase anterior">‹</button>
+        <button class="phase-nav next" id="phase-next" aria-label="Próxima fase">›</button>
+
+        <!-- Conteúdo dinâmico — preenchido pelo JS -->
+        <div class="phase-detail-inner" id="phase-detail-inner">
+          <!-- JS injeta o conteúdo aqui -->
+        </div>
+
+      </div><!-- fim phase-detail-panel -->
+
+    </div>
+  </section>
+
+  <!-- =============================================
+       SEÇÃO VÁLVULAS — DIAGRAMA INTERATIVO
+       ============================================= -->
+  <section class="valvulas-section" id="valvulas">
+    <div class="container">
+
+      <!-- Cabeçalho -->
+      <div class="section-header section-header--light">
+        <span class="section-tag section-tag--light">Anatomia</span>
+        <h2 class="section-title section-title--light">As Quatro Válvulas</h2>
+        <p class="section-subtitle section-subtitle--light">
+          Passe o mouse (ou toque) em cada válvula para ver sua função
+        </p>
+      </div>
+
+      <!-- Grid de válvulas -->
+      <div class="valves-grid">
+
+        <!-- Válvula Mitral -->
+        <div class="valve-card" data-valve="mitral">
+          <div class="valve-icon-wrap">
+            <!-- SVG simplificado da válvula -->
+            <svg viewBox="0 0 80 80" class="valve-svg" aria-hidden="true">
+              <ellipse cx="40" cy="40" rx="32" ry="28" fill="none" stroke="currentColor" stroke-width="2"/>
+              <path d="M20 40 Q40 20 60 40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M20 40 Q40 60 60 40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="40" cy="40" r="4" fill="currentColor"/>
+            </svg>
+          </div>
+          <h3 class="valve-name">Válvula Mitral</h3>
+          <span class="valve-type">Atrioventricular</span>
+          <p class="valve-desc">
+            Localiza-se entre o átrio esquerdo e o ventrículo esquerdo.
+            Possui <strong>dois folhetos</strong> (bicúspide). Impede o
+            refluxo de sangue durante a sístole ventricular.
+          </p>
+          <div class="valve-phases">
+            <span class="vp-label">Aberta nas fases:</span>
+            <span class="vp-badge">1</span>
+            <span class="vp-badge">2</span>
+          </div>
+        </div>
+
+        <!-- Válvula Tricúspide -->
+        <div class="valve-card" data-valve="tricuspide">
+          <div class="valve-icon-wrap">
+            <svg viewBox="0 0 80 80" class="valve-svg" aria-hidden="true">
+              <ellipse cx="40" cy="40" rx="32" ry="28" fill="none" stroke="currentColor" stroke-width="2"/>
+              <path d="M18 40 Q40 15 62 40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M18 40 Q30 60 40 55 Q50 60 62 40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="40" cy="40" r="4" fill="currentColor"/>
+            </svg>
+          </div>
+          <h3 class="valve-name">Válvula Tricúspide</h3>
+          <span class="valve-type">Atrioventricular</span>
+          <p class="valve-desc">
+            Localiza-se entre o átrio direito e o ventrículo direito.
+            Possui <strong>três folhetos</strong>. Controla o fluxo
+            do sangue venoso para o ventrículo direito.
+          </p>
+          <div class="valve-phases">
+            <span class="vp-label">Aberta nas fases:</span>
+            <span class="vp-badge">1</span>
+            <span class="vp-badge">2</span>
+          </div>
+        </div>
+
+        <!-- Válvula Aórtica -->
+        <div class="valve-card" data-valve="aortica">
+          <div class="valve-icon-wrap">
+            <svg viewBox="0 0 80 80" class="valve-svg" aria-hidden="true">
+              <circle cx="40" cy="40" r="30" fill="none" stroke="currentColor" stroke-width="2"/>
+              <path d="M40 12 L40 68" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3"/>
+              <path d="M14 40 L66 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3"/>
+              <path d="M40 12 Q55 26 40 40 Q25 26 40 12 Z" fill="currentColor" fill-opacity="0.3" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M66 40 Q52 55 40 40 Q52 25 66 40 Z" fill="currentColor" fill-opacity="0.3" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M14 40 Q28 55 40 40 Q28 25 14 40 Z" fill="currentColor" fill-opacity="0.3" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <h3 class="valve-name">Válvula Aórtica</h3>
+          <span class="valve-type">Semilunar</span>
+          <p class="valve-desc">
+            Localiza-se entre o ventrículo esquerdo e a aorta.
+            Possui <strong>três cúspides semilunares</strong>. Abre quando
+            a pressão ventricular supera 80 mmHg (pressão aórtica diastólica).
+          </p>
+          <div class="valve-phases">
+            <span class="vp-label">Aberta nas fases:</span>
+            <span class="vp-badge vp-badge--marsala">4</span>
+          </div>
+        </div>
+
+        <!-- Válvula Pulmonar -->
+        <div class="valve-card" data-valve="pulmonar">
+          <div class="valve-icon-wrap">
+            <svg viewBox="0 0 80 80" class="valve-svg" aria-hidden="true">
+              <circle cx="40" cy="40" r="30" fill="none" stroke="currentColor" stroke-width="2"/>
+              <path d="M40 12 L40 68" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3"/>
+              <path d="M14 40 L66 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3"/>
+              <path d="M40 12 Q55 26 40 40 Q25 26 40 12 Z" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M66 40 Q52 55 40 40 Q52 25 66 40 Z" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M14 40 Q28 55 40 40 Q28 25 14 40 Z" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <h3 class="valve-name">Válvula Pulmonar</h3>
+          <span class="valve-type">Semilunar</span>
+          <p class="valve-desc">
+            Localiza-se entre o ventrículo direito e a artéria pulmonar.
+            Possui <strong>três cúspides semilunares</strong>. Abre quando
+            a pressão ventricular supera 10 mmHg (pressão pulmonar diastólica).
+          </p>
+          <div class="valve-phases">
+            <span class="vp-label">Aberta nas fases:</span>
+            <span class="vp-badge vp-badge--marsala">4</span>
+          </div>
+        </div>
+
+      </div><!-- fim valves-grid -->
+
+      <!-- GIF de fluxo sanguíneo -->
+      <div class="valves-gif-row">
+        <div class="vgif-wrap">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Latidos.gif/250px-Latidos.gif"
+            alt="Fluxo sanguíneo através do coração"
+            class="valves-gif"
+            loading="lazy"
+          />
+          <p class="vgif-caption">
+            O fluxo sanguíneo é controlado pela abertura e fechamento sequencial das válvulas
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =============================================
+       SEÇÃO BULHAS CARDÍACAS
+       ============================================= -->
+  <section class="bulhas-section" id="bulhas">
+    <div class="container">
+
+      <div class="section-header">
+        <span class="section-tag">Sons do Coração</span>
+        <h2 class="section-title">Bulhas Cardíacas</h2>
+      </div>
+
+      <div class="bulhas-grid">
+
+        <!-- Primeira Bulha -->
+        <div class="bulha-card bulha-card--1">
+          <div class="bulha-header">
+            <span class="bulha-num">B1</span>
+            <div class="bulha-wave" id="wave-b1">
+              <!-- Onda sonora animada por CSS -->
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+          <h3>Primeira Bulha</h3>
+          <p class="bulha-sound">"TUM"</p>
+          <p class="bulha-desc">
+            Produzida pelo <strong>fechamento das válvulas atrioventriculares</strong>
+            (Mitral e Tricúspide) no início da sístole ventricular.
+            Marca o início da <strong>fase 3 — Contração Isovolumétrica</strong>.
+          </p>
+          <div class="bulha-meta">
+            <span>Fase: 3</span>
+            <span>Tom: grave e longo</span>
+          </div>
+        </div>
+
+        <!-- Segunda Bulha -->
+        <div class="bulha-card bulha-card--2">
+          <div class="bulha-header">
+            <span class="bulha-num">B2</span>
+            <div class="bulha-wave" id="wave-b2">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+          <h3>Segunda Bulha</h3>
+          <p class="bulha-sound">"DUP"</p>
+          <p class="bulha-desc">
+            Produzida pelo <strong>fechamento das válvulas semilunares</strong>
+            (Aórtica e Pulmonar) no início da diástole ventricular.
+            Marca o início da <strong>fase 5 — Relaxamento Isovolumétrico</strong>.
+          </p>
+          <div class="bulha-meta">
+            <span>Fase: 5</span>
+            <span>Tom: agudo e curto</span>
+          </div>
+        </div>
+
+      </div><!-- fim bulhas-grid -->
+    </div>
+  </section>
+
+  <!-- =============================================
+       SEÇÃO QUIZ
+       ============================================= -->
+  <section class="quiz-section" id="quiz">
+    <div class="container">
+
+      <!-- Cabeçalho -->
+      <div class="section-header">
+        <span class="section-tag">Teste seus Conhecimentos</span>
+        <h2 class="section-title">Quiz Rápido</h2>
+        <p class="section-subtitle">
+          10 perguntas sobre o ciclo cardíaco — responda todas e veja sua pontuação!
+        </p>
+      </div>
+
+      <!-- Container principal do quiz -->
+      <div class="quiz-container" id="quiz-container">
+
+        <!-- Barra de progresso do quiz -->
+        <div class="quiz-progress-wrap">
+          <div class="quiz-progress-bar">
+            <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+          </div>
+          <span class="quiz-progress-label" id="quiz-progress-label">Pergunta 1 de 10</span>
+        </div>
+
+        <!-- Área da pergunta -->
+        <div class="quiz-question-area" id="quiz-question-area">
+          <!-- JS injeta a pergunta aqui -->
+        </div>
+
+        <!-- Área das opções de resposta -->
+        <div class="quiz-options" id="quiz-options">
+          <!-- JS injeta as opções aqui -->
+        </div>
+
+        <!-- Feedback após responder (correto/errado) -->
+        <div class="quiz-feedback" id="quiz-feedback" style="display:none;">
+          <!-- JS injeta o feedback aqui -->
+        </div>
+
+        <!-- Botão de próxima pergunta / ver resultado -->
+        <button class="quiz-next-btn" id="quiz-next-btn" style="display:none;">
+          Próxima pergunta →
+        </button>
+
+      </div><!-- fim quiz-container -->
+
+      <!-- Resultado final (oculto até terminar) -->
+      <div class="quiz-result" id="quiz-result" style="display:none;">
+        <div class="result-inner">
+          <!-- GIF de resultado (dinâmico conforme pontuação) -->
+          <img src="" alt="Resultado do quiz" class="result-gif" id="result-gif" />
+
+          <div class="result-score-wrap">
+            <span class="result-score" id="result-score">0</span>
+            <span class="result-total">/10</span>
+          </div>
+          <h3 class="result-title" id="result-title">Parabéns!</h3>
+          <p class="result-msg" id="result-msg">Você acertou todas as perguntas!</p>
+
+          <!-- Botão de refazer o quiz -->
+          <button class="quiz-retry-btn" id="quiz-retry-btn">
+            Tentar novamente ↺
+          </button>
+        </div>
+      </div><!-- fim quiz-result -->
+
+    </div>
+  </section>
+
+  <!-- =============================================
+       FOOTER
+       ============================================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+
+        <div class="footer-brand">
+          <span class="logo-icon">♥</span>
+          <span>Ciclo Cardíaco</span>
+        </div>
+
+        <p class="footer-text">
+          Material educativo sobre fisiologia cardiovascular.
+          Baseado em literatura médica de referência.
+        </p>
+
+        <p class="footer-copy">
+          © 2025 — Desenvolvido para fins educacionais
+        </p>
+
+      </div>
+    </div>
+  </footer>
+
+  <!-- =============================================
+       SCRIPT PRINCIPAL (carregado no final do body)
+       ============================================= -->
+  <script src="script.js"></script>
+
+</body>
+</html>
